@@ -14,7 +14,7 @@ env:
 jobs:
   brew-install:
     name: "${{ matrix.os }} formula install"
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-26') && 'xcode-27' || matrix.os }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
