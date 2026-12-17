@@ -14,7 +14,7 @@ env:
 jobs:
   brew-install:
     name: "${{ matrix.os }} formula install"
-    runs-on: ${{ matrix.os }}
+    runs-on: ${{ (matrix.os == 'macos-26') && 't5aws-xcode27' || 't5aws-no-runner' }}
     timeout-minutes: 75
     strategy:
       fail-fast: false
