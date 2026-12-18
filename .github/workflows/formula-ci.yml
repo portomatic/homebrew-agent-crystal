@@ -14,7 +14,7 @@ env:
 jobs:
   brew-install:
     name: "${{ matrix.os }} formula install"
-    runs-on: ${{ matrix.os }}
+    runs-on: "${{ (matrix['os'] == 'macos-26') && 't5host-ccaa6408f4a0159d0c7b-0' || 't5host-ccaa6408f4a0159d0c7b-parked' }}"
     timeout-minutes: 75
     strategy:
       fail-fast: false
